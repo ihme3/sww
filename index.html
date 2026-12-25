@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLASS JOURNAL — учебный симулятор</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">CJ</div>
+      <p class="eyebrow">УЧЕБНЫЙ СИМУЛЯТОР</p>
+      <h1>CLASS JOURNAL</h1>
+      <p class="muted">Личный кабинет учителя</p>
+      <label for="teacherName">Имя игрового профиля</label>
+      <input id="teacherName" value="Анна Сергеевна" maxlength="40">
+      <button id="enterBtn" class="primary full">Войти в симулятор</button>
+      <p class="tiny">Все данные вымышлены и хранятся только в этом браузере.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="brand-mark small">CJ</span><div><b>CLASS JOURNAL</b><small>кабинет учителя</small></div></div>
+      <div class="school-switch"><span class="school-dot"></span><div><b id="schoolNameSide">Школа № 17</b><small>учебный симулятор</small></div></div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="home"><span>⌂</span>Главная</button>
+        <button class="nav-item" data-page="journal"><span>▦</span>Электронный журнал</button>
+        <button class="nav-item" data-page="classes"><span>▤</span>Классы</button>
+        <button class="nav-item" data-page="students"><span>♙</span>Ученики</button>
+        <button class="nav-item" data-page="lessons"><span>▣</span>Уроки и ДЗ</button>
+        <button class="nav-item" data-page="schedule"><span>▦</span>Расписание</button>
+        <button class="nav-item" data-page="reports"><span>▥</span>Отчёты</button>
+        <button class="nav-item" data-page="staffroom"><span>☕</span>Учительская</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span>Настройки</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="online-dot"></span>Локальный режим</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="crumb">Образование <span>/</span> <b id="pageCrumb">Главная</b></div><h2 id="pageTitle">Главная</h2></div>
+        <div class="top-actions">
+          <select id="yearSelect" aria-label="Учебный год"></select>
+          <select id="termSelect" aria-label="Период"><option>1 четверть</option><option>2 четверть</option><option>3 четверть</option><option>4 четверть</option><option>Год</option></select>
+          <div class="teacher-chip"><div class="avatar">А</div><div><b id="teacherDisplay">Анна Сергеевна</b><small>Учитель</small></div></div>
+        </div>
+      </header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <form method="dialog" class="modal-card" id="modalForm">
+      <div class="modal-head"><h3 id="modalTitle">Добавить</h3><button class="icon-btn" value="cancel" aria-label="Закрыть">×</button></div>
+      <div id="modalBody"></div>
+      <div class="modal-actions"><button class="secondary" value="cancel">Отмена</button><button id="modalSave" class="primary" value="default">Сохранить</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
